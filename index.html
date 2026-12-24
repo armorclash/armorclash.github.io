@@ -109,8 +109,13 @@
   .hero h1 {
     font-size: clamp(52px, 9vw, 120px);
     letter-spacing: 0.04em;
-    color: var(--amber);
-    text-shadow: 0 4px 0 #3a2d08, 0 8px 24px rgba(0,0,0,0.8);
+    /* worn-gold stencil, matching the in-game wordmark (#b49264 base) */
+    background: linear-gradient(180deg, #d4af6e 0%, #b49264 55%, #8f6c3e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(18, 18, 18, 0.9);
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.9);
     line-height: 0.95;
   }
   .hero .tag {
