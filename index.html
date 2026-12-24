@@ -109,13 +109,15 @@
   .hero h1 {
     font-size: clamp(52px, 9vw, 120px);
     letter-spacing: 0.04em;
-    /* worn-gold stencil, matching the in-game wordmark (#b49264 base) */
+    /* worn-gold stencil, matching the in-game wordmark (#b49264 base);
+       drop-shadow filter (not text-shadow) — that paints above a
+       background-clip:text fill and renders the wordmark black */
     background: linear-gradient(180deg, #d4af6e 0%, #b49264 55%, #8f6c3e 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    -webkit-text-stroke: 2px rgba(18, 18, 18, 0.9);
-    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.9);
+    -webkit-text-stroke: 1.5px rgba(18, 18, 18, 0.85);
+    filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.9));
     line-height: 0.95;
   }
   .hero .tag {
@@ -199,18 +201,26 @@
     right: 16px;
     bottom: 16px;
     z-index: 10;
-    width: 44px;
-    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: inherit;
-    font-size: 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     color: var(--muted);
     background: var(--panel);
     border: 1px solid var(--edge);
     border-radius: 4px;
+    padding: 10px 14px;
     cursor: pointer;
     transition: color .15s, border-color .15s;
   }
   #music-toggle.playing { color: var(--amber); border-color: var(--edge-bright); }
+  #music-toggle svg { width: 16px; height: 16px; flex: none; }
+  #music-toggle .waves { opacity: 0; transition: opacity .15s; }
+  #music-toggle.playing .waves { opacity: 1; }
+  #music-toggle .mute-line { opacity: 0; transition: opacity .15s; }
+  #music-toggle:not(.playing) .mute-line { opacity: 1; }
   /* ---------- mobile ---------- */
   @media (max-width: 640px) {
     .hero { padding: 28px 14px; }
@@ -312,24 +322,42 @@
 </footer>
 
 <audio id="bgm" src="assets/music/bg-music-1.ogg" loop preload="auto"></audio>
-<button id="music-toggle" title="Toggle music" aria-label="Toggle music">&#9834;</button>
+<button id="music-toggle" title="Toggle music" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+    <g class="waves"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g>
+    <line class="mute-line" x1="15" y1="9" x2="21" y2="15"/><line class="mute-line" x1="21" y1="9" x2="15" y2="15"/>
+  </svg>
+  <span id="music-label">SOUND OFF</span>
+</button>
 <script>
   const bgm = document.getElementById('bgm');
   const toggle = document.getElementById('music-toggle');
+  const label = document.getElementById('music-label');
   bgm.volume = 0.45;
-  function syncBtn() { toggle.classList.toggle('playing', !bgm.paused); }
-  function tryPlay() {
-    bgm.play().then(syncBtn).catch(() => {
-      // Autoplay blocked — start on the first user gesture instead.
-      const kick = () => { bgm.play().then(syncBtn).catch(() => {}); };
-      document.addEventListener('pointerdown', kick, { once: true });
-      document.addEventListener('keydown', kick, { once: true });
-    });
+  function syncBtn() {
+    const on = !bgm.paused && !bgm.muted;
+    toggle.classList.toggle('playing', on);
+    label.textContent = on ? 'SOUND ON' : 'SOUND OFF';
   }
-  tryPlay();
-  toggle.addEventListener('click', () => {
-    if (bgm.paused) bgm.play().catch(() => {});
-    else bgm.pause();
+  // Muted autoplay is allowed everywhere: start silent, unmute on the
+  // first user gesture — the track is already playing when they tap.
+  bgm.muted = true;
+  bgm.play().then(() => {
+    const unmute = () => { bgm.muted = false; syncBtn(); };
+    document.addEventListener('pointerdown', unmute, { once: true });
+    document.addEventListener('keydown', unmute, { once: true });
+    syncBtn();
+  }).catch(() => {
+    // Even muted autoplay refused — plain first-gesture start.
+    const kick = () => { bgm.muted = false; bgm.play().then(syncBtn).catch(() => {}); };
+    document.addEventListener('pointerdown', kick, { once: true });
+    document.addEventListener('keydown', kick, { once: true });
+  });
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    bgm.muted = !bgm.muted;
+    if (!bgm.muted && bgm.paused) bgm.play().catch(() => {});
     syncBtn();
   });
 </script>
