@@ -109,10 +109,11 @@
   .hero h1 {
     font-size: clamp(52px, 9vw, 120px);
     letter-spacing: 0.04em;
-    /* worn-gold stencil, matching the in-game wordmark (#b49264 base);
+    /* brand yellow — the in-game wordmark's own gradient (worn_text.gd:
+       #FFD84A top -> #F5A623 mid -> #D97A12 bottom);
        drop-shadow filter (not text-shadow) — that paints above a
        background-clip:text fill and renders the wordmark black */
-    background: linear-gradient(180deg, #d4af6e 0%, #b49264 55%, #8f6c3e 100%);
+    background: linear-gradient(180deg, #ffd84a 0%, #f5a623 55%, #d97a12 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
