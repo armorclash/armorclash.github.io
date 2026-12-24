@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARMOR CLASH</title>
+<meta name="description" content="Armor Clash — browser tank battles. Pick a commander, drop into procedural arenas, and win the firefight. Free, no install.">
+<style>
+  @font-face {
+    font-family: 'Black Ops One';
+    src: url('assets/fonts/BlackOpsOne-Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+  :root {
+    --bg: #05060a;
+    --panel: rgba(8, 10, 15, 0.92);
+    --edge: rgba(140, 115, 46, 0.8);
+    --edge-bright: rgba(255, 214, 71, 0.95);
+    --amber: #ffd647;
+    --text: #dee3ec;
+    --muted: #8f97a8;
+    --warden: #7cc05e;
+    --argus: #4fa3e0;
+    --vedette: #c05ee8;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  /* ---------- shared chrome ---------- */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+  }
+  .btn {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: rgba(18, 20, 26, 0.92);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    padding: 12px 26px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover {
+    background: rgba(41, 33, 18, 0.95);
+    border-color: var(--edge-bright);
+    color: var(--amber);
+  }
+  .btn.primary {
+    background: rgba(60, 48, 14, 0.9);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .btn.primary:hover { background: rgba(90, 70, 18, 0.95); }
+  .key {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--text);
+    background: rgba(18, 20, 26, 0.92);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    padding: 3px 8px;
+    min-width: 2em;
+    text-align: center;
+  }
+  h2.section {
+    color: var(--amber);
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+  }
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: -2;
+    background: url('assets/branding/title_card_clean.png') center/cover no-repeat;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(5,6,10,0.25) 0%, rgba(5,6,10,0.55) 60%, var(--bg) 100%);
+  }
+  .hero h1 {
+    font-size: clamp(52px, 9vw, 120px);
+    letter-spacing: 0.04em;
+    color: var(--amber);
+    text-shadow: 0 4px 0 #3a2d08, 0 8px 24px rgba(0,0,0,0.8);
+    line-height: 0.95;
+  }
+  .hero .tag {
+    margin: 20px 0 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px #000;
+  }
+  .tag .tag-head {
+    font-size: clamp(15px, 2vw, 19px);
+    color: var(--text);
+    letter-spacing: 0.18em;
+  }
+  .tag .tag-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 0;
+    font-size: clamp(12px, 1.4vw, 14px);
+    color: var(--muted);
+    letter-spacing: 0.12em;
+  }
+  .tag .beat { white-space: nowrap; }
+  .tag .sep { color: var(--amber); margin: 0 10px; font-style: normal; }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .cta-row .btn { font-size: 18px; padding: 16px 38px; }
+  .hero .note { margin-top: 20px; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  /* ---------- sections ---------- */
+  main { max-width: 1060px; margin: 0 auto; padding: 0 20px 90px; }
+  section { margin-top: 84px; }
+  /* features */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .feat { padding: 18px 20px; }
+  .feat h3 { color: var(--amber); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .feat p { font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted); }
+  /* factions */
+  .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .fac { padding: 22px; text-align: center; }
+  .fac img.emblem { width: 130px; height: 130px; object-fit: contain; }
+  .fac h3 { font-size: 20px; letter-spacing: 0.12em; margin: 10px 0 4px; }
+  .fac.warden h3 { color: var(--warden); }
+  .fac.argus h3 { color: var(--argus); }
+  .fac.vedette h3 { color: var(--vedette); }
+  .fac .commanders { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .fac .tanks { display: flex; justify-content: center; gap: 10px; }
+  .fac .tanks img { width: 62px; height: 62px; object-fit: cover; border: 1px solid var(--edge); border-radius: 4px; background: #0b0d12; }
+  /* controls */
+  .ctl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 42px; padding: 20px 22px; }
+  .ctl-grid .row { display: flex; align-items: center; gap: 14px; font-family: system-ui, sans-serif; font-size: 14px; }
+  /* final cta */
+  .deploy { text-align: center; padding: 56px 24px; }
+  .deploy h2 { border: none; margin-bottom: 8px; }
+  .deploy p { font-family: system-ui, sans-serif; color: var(--muted); margin-bottom: 26px; }
+  footer {
+    border-top: 1px solid var(--edge);
+    padding: 26px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>ARMOR&nbsp;CLASH</h1>
+  <p class="tag">
+    <span class="tag-head">Browser tank battles</span>
+    <span class="tag-steps"><span class="beat">Pick a commander</span><i class="sep">·</i><span class="beat">Drop in</span><i class="sep">·</i><span class="beat">Win the battle</span></span>
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="game/">PLAY IN BROWSER</a>
+    <a class="btn" href="mobile/">MOBILE&nbsp;BUILD</a>
+  </div>
+  <p class="note">Free — no install, no account. 1v1 · 2v2 · 4v4 · FFA · Storm</p>
+</header>
+
+<main>
+
+  <section>
+    <h2 class="section">The fight</h2>
+    <div class="feat-grid">
+      <div class="panel feat"><h3>Instant matches</h3>
+        <p>Duels, squad brawls, free-for-all, and Storm — a shrinking arena where the map itself closes in. Bots fill empty seats, or send friends a 6-letter lobby code.</p></div>
+      <div class="panel feat"><h3>Commanders</h3>
+        <p>Six commanders across three factions, each carrying a signature power and a missile payload. Wins rank you up from Private to Commander.</p></div>
+      <div class="panel feat"><h3>Procedural arenas</h3>
+        <p>Every map is generated from a seed — biomes, hills, lakes, treelines. Share a seed or sculpt your own arena in the in-game Map Builder.</p></div>
+      <div class="panel feat"><h3>Spectate &amp; co-op</h3>
+        <p>Watch a lobby's fight with free-fly or chase cams, host private rooms, or drop into automatch. Runs on GD-Sync multiplayer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Factions</h2>
+    <div class="fac-grid">
+      <div class="panel fac warden">
+        <img class="emblem" src="assets/branding/logo_warden.png" alt="Warden emblem">
+        <h3>WARDEN</h3>
+        <p class="commanders">Flare · Anvil</p>
+        <div class="tanks"><img src="assets/branding/card_tank_warden.png" alt="Warden commander"></div>
+      </div>
+      <div class="panel fac argus">
+        <img class="emblem" src="assets/branding/logo_argus.png" alt="Argus emblem">
+        <h3>ARGUS</h3>
+        <p class="commanders">Picket · Fulmen</p>
+        <div class="tanks"><img src="assets/branding/card_tank_argus.png" alt="Argus commander"></div>
+      </div>
+      <div class="panel fac vedette">
+        <img class="emblem" src="assets/branding/logo_vedette.png" alt="Vedette emblem">
+        <h3>VEDETTE</h3>
+        <p class="commanders">Iris · Maw — unlock by rank</p>
+        <div class="tanks"><img src="assets/branding/card_tank_vedette.png" alt="Vedette commander"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Controls</h2>
+    <div class="panel ctl-grid">
+      <div class="row"><span class="key">WASD</span> Drive &amp; steer</div>
+      <div class="row"><span class="key">Mouse</span> Aim the turret</div>
+      <div class="row"><span class="key">LMB</span> Fire the cannon</div>
+      <div class="row"><span class="key">RMB</span> Coax machine gun</div>
+      <div class="row"><span class="key">SPACE</span> Arm missile — LMB fires</div>
+      <div class="row"><span class="key">SHIFT</span> Boost</div>
+      <div class="row"><span class="key">Q</span> Commander power</div>
+      <div class="row"><span class="key">E</span> Overhead / chase cam</div>
+    </div>
+  </section>
+
+  <section class="deploy">
+    <h2 class="section" style="text-align:center">Deploy</h2>
+    <p>Runs in any modern browser — HTML5 build on desktop, touch build for mobile.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="game/">PLAY&nbsp;NOW</a>
+      <a class="btn" href="mobile/">MOBILE</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Armor Clash · <a href="https://github.com/armorclash/armor-clash">source on GitHub</a> · DNS by Porkbun
+</footer>
+
+</body>
+</html>
