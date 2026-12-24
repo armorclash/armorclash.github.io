@@ -87,6 +87,7 @@
   .hero {
     position: relative;
     min-height: 92vh;
+    min-height: 92svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -138,18 +139,29 @@
   .tag .beat { white-space: nowrap; }
   .tag .sep { color: var(--amber); margin: 0 10px; font-style: normal; }
   .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .cta-row .btn { font-size: 18px; padding: 16px 38px; }
+  .cta-row .btn { font-size: 18px; padding: 16px 38px; position: relative; }
+  .soon {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #0b0d12;
+    background: var(--amber);
+    border-radius: 2px;
+    padding: 2px 6px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
   .hero .note { margin-top: 20px; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
   /* ---------- sections ---------- */
   main { max-width: 1060px; margin: 0 auto; padding: 0 20px 90px; }
   section { margin-top: 84px; }
   /* features */
-  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; }
   .feat { padding: 18px 20px; }
   .feat h3 { color: var(--amber); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
   .feat p { font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted); }
   /* factions */
-  .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
   .fac { padding: 22px; text-align: center; }
   .fac img.emblem { width: 130px; height: 130px; object-fit: contain; }
   .fac h3 { font-size: 20px; letter-spacing: 0.12em; margin: 10px 0 4px; }
@@ -160,7 +172,7 @@
   .fac .tanks { display: flex; justify-content: center; gap: 10px; }
   .fac .tanks img { width: 62px; height: 62px; object-fit: cover; border: 1px solid var(--edge); border-radius: 4px; background: #0b0d12; }
   /* controls */
-  .ctl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 42px; padding: 20px 22px; }
+  .ctl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px 42px; padding: 20px 22px; }
   .ctl-grid .row { display: flex; align-items: center; gap: 14px; font-family: system-ui, sans-serif; font-size: 14px; }
   /* final cta */
   .deploy { text-align: center; padding: 56px 24px; }
@@ -176,6 +188,38 @@
     text-transform: uppercase;
   }
   footer a { color: var(--muted); }
+  /* ---------- music toggle ---------- */
+  #music-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  #music-toggle.playing { color: var(--amber); border-color: var(--edge-bright); }
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px) {
+    .hero { padding: 28px 14px; }
+    .hero h1 { letter-spacing: 0.02em; }
+    .cta-row { flex-direction: column; align-items: stretch; width: min(340px, 100%); }
+    .cta-row .btn { font-size: 16px; padding: 16px 20px; text-align: center; }
+    .hero .note { font-size: 10px; }
+    main { padding: 0 14px 60px; }
+    section { margin-top: 56px; }
+    h2.section { font-size: 18px; }
+    .fac img.emblem { width: 110px; height: 110px; }
+    .ctl-grid { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+    .deploy { padding: 40px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -187,8 +231,8 @@
     <span class="tag-steps"><span class="beat">Pick a commander</span><i class="sep">·</i><span class="beat">Drop in</span><i class="sep">·</i><span class="beat">Win the battle</span></span>
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="game/">DESKTOP</a>
-    <a class="btn" href="mobile/">MOBILE</a>
+    <a class="btn primary" href="game/">DESKTOP<span class="soon">Soon</span></a>
+    <a class="btn" href="mobile/">MOBILE<span class="soon">Soon</span></a>
   </div>
   <p class="note">Free — no install, no account. 1v1 · 2v2 · 4v4 · FFA · Storm</p>
 </header>
@@ -251,8 +295,8 @@
     <h2 class="section" style="text-align:center">Deploy</h2>
     <p>Runs in any modern browser — HTML5 build on desktop, touch build for mobile.</p>
     <div class="cta-row">
-      <a class="btn primary" href="game/">DESKTOP</a>
-      <a class="btn" href="mobile/">MOBILE</a>
+      <a class="btn primary" href="game/">DESKTOP<span class="soon">Soon</span></a>
+      <a class="btn" href="mobile/">MOBILE<span class="soon">Soon</span></a>
     </div>
   </section>
 
@@ -261,6 +305,29 @@
 <footer>
   Armor Clash · <a href="https://github.com/armorclash/armor-clash">source on GitHub</a> · DNS by Porkbun
 </footer>
+
+<audio id="bgm" src="assets/music/bg-music-1.ogg" loop preload="auto"></audio>
+<button id="music-toggle" title="Toggle music" aria-label="Toggle music">&#9834;</button>
+<script>
+  const bgm = document.getElementById('bgm');
+  const toggle = document.getElementById('music-toggle');
+  bgm.volume = 0.45;
+  function syncBtn() { toggle.classList.toggle('playing', !bgm.paused); }
+  function tryPlay() {
+    bgm.play().then(syncBtn).catch(() => {
+      // Autoplay blocked — start on the first user gesture instead.
+      const kick = () => { bgm.play().then(syncBtn).catch(() => {}); };
+      document.addEventListener('pointerdown', kick, { once: true });
+      document.addEventListener('keydown', kick, { once: true });
+    });
+  }
+  tryPlay();
+  toggle.addEventListener('click', () => {
+    if (bgm.paused) bgm.play().catch(() => {});
+    else bgm.pause();
+    syncBtn();
+  });
+</script>
 
 </body>
 </html>
