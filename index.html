@@ -248,9 +248,8 @@
   </p>
   <div class="cta-row">
     <a class="btn primary" href="game/">PLAY NOW</a>
-    <a class="btn" href="mobile/">MOBILE</a>
   </div>
-  <p class="note">Free — no install, no account. 1v1 · 2v2 · 4v4 · FFA · Storm</p>
+  <p class="note">Free — no install, no account. 1v1 · 2v2 · 4v4 · FFA · Storm<span class="touch-note" hidden> — touch controls auto-detected</span></p>
 </header>
 
 <main>
@@ -309,10 +308,9 @@
 
   <section class="deploy">
     <h2 class="section" style="text-align:center">Deploy</h2>
-    <p>Runs in any modern browser — HTML5 build on desktop, touch build for mobile.</p>
+    <p>Runs in any modern browser — desktop and mobile share one build; touch controls switch on automatically.</p>
     <div class="cta-row">
       <a class="btn primary" href="game/">PLAY NOW</a>
-      <a class="btn" href="mobile/">MOBILE</a>
     </div>
   </section>
 
@@ -332,6 +330,9 @@
   <span id="music-label">SOUND OFF</span>
 </button>
 <script>
+  // Coarse-pointer devices (phones/tablets) get the touch-controls note.
+  if (matchMedia('(pointer: coarse)').matches)
+    document.querySelectorAll('.touch-note').forEach(n => n.hidden = false);
   const bgm = document.getElementById('bgm');
   const toggle = document.getElementById('music-toggle');
   const label = document.getElementById('music-label');
