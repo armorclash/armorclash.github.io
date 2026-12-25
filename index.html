@@ -107,7 +107,7 @@
     background: linear-gradient(180deg, rgba(5,6,10,0.25) 0%, rgba(5,6,10,0.55) 60%, var(--bg) 100%);
   }
   .hero h1 {
-    font-size: clamp(52px, 9vw, 120px);
+    font-size: clamp(30px, 9vw, 120px);
     letter-spacing: 0.04em;
     /* brand yellow — the in-game wordmark's own gradient (worn_text.gd:
        #FFD84A top -> #F5A623 mid -> #D97A12 bottom);
@@ -160,6 +160,10 @@
     vertical-align: middle;
   }
   .hero .note { margin-top: 20px; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .note-line { display: block; }
+  .note-line + .note-line { margin-top: 5px; }
+  .note-modes { color: var(--amber, #d8a94e); }
+  .touch-note { color: var(--muted); opacity: 0.75; text-transform: none; letter-spacing: 0.06em; }
   /* ---------- sections ---------- */
   main { max-width: 1060px; margin: 0 auto; padding: 0 20px 90px; }
   section { margin-top: 84px; }
@@ -224,8 +228,10 @@
   #music-toggle:not(.playing) .mute-line { opacity: 1; }
   /* ---------- mobile ---------- */
   @media (max-width: 640px) {
+    body { overflow-x: hidden; }
     .hero { padding: 28px 14px; }
-    .hero h1 { letter-spacing: 0.02em; }
+    /* Wordmark is wide — let vw do the work so it never clips the viewport */
+    .hero h1 { font-size: 8.4vw; letter-spacing: 0.01em; }
     .cta-row { flex-direction: column; align-items: stretch; width: min(340px, 100%); }
     .cta-row .btn { font-size: 16px; padding: 16px 20px; text-align: center; }
     .hero .note { font-size: 10px; }
@@ -250,7 +256,11 @@
     <a class="btn primary" href="game/">PLAY NOW</a>
     <a class="btn" href="#studio">ABOUT HECKO GAMES</a>
   </div>
-  <p class="note">Free — no install, no account. 1v1 · 2v2 · 4v4 · FFA · Storm<span class="touch-note" hidden> — touch controls auto-detected</span></p>
+  <p class="note">
+    <span class="note-line">Free — no install, no account</span>
+    <span class="note-line note-modes">1v1 · 2v2 · 4v4 · FFA · Storm</span>
+    <span class="note-line touch-note" hidden>Touch controls auto-detected</span>
+  </p>
 </header>
 
 <main>
