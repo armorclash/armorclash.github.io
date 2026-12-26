@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/assets/branding/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/branding/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Armor Clash</title>
+<meta name="description" content="Contact Hecko Games about Armor Clash — support, privacy requests, copyright and business.">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">ARMOR CLASH</a>
+  <nav><a href="/game/">Play</a><a href="/legal/">Legal</a><a href="/contact/">Contact</a></nav>
+</header>
+<main>
+<div class="panel">
+  <h1>Contact</h1>
+  <p class="meta">Support, bug reports, privacy requests, copyright notices or business enquiries — we read everything.</p>
+  <!-- Formspree delivers the message to Hecko Games' inbox; the address is
+       never published on this site, so it can't be scraped. -->
+  <form action="https://formspree.io/f/mnpvlzoy" method="POST">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" required maxlength="80">
+    <label for="email">Your email (so we can reply)</label>
+    <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option>Support / bug report</option>
+      <option>Privacy request</option>
+      <option>Copyright</option>
+      <option>Business / press</option>
+      <option>Feedback</option>
+    </select>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required maxlength="4000"></textarea>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="Armor Clash contact form">
+    <input type="hidden" name="_next" value="https://armorclash.com/contact/thanks.html">
+    <button class="btn" type="submit">Send</button>
+    <p class="meta" style="margin-top:14px">Your details are used only to reply — see the <a href="/legal/privacy.html">privacy policy</a>.</p>
+  </form>
+</div>
+</main>
+<footer>
+  <img src="/assets/branding/hecko_white_transparent.png" alt="Hecko Games" width="96" height="96" style="image-rendering:pixelated;display:block;margin:0 auto 8px">
+© 2026 Hecko Games · <a href="/legal/privacy.html">Privacy</a> · <a href="/legal/terms.html">Terms</a> · <a href="/legal/licenses.html">Licences</a> · <a href="/contact/">Contact</a></footer>
+</body>
+</html>
