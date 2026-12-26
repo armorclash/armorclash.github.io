@@ -223,32 +223,6 @@
     text-transform: uppercase;
   }
   footer a { color: var(--muted); }
-  /* ---------- music toggle ---------- */
-  #music-toggle {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: inherit;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
-    border: 1px solid var(--rim);
-    border-radius: 4px;
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: color .15s, border-color .15s;
-  }
-  #music-toggle.playing { color: var(--gold); border-color: var(--gold); }
-  #music-toggle svg { width: 16px; height: 16px; flex: none; }
-  #music-toggle .waves { opacity: 0; transition: opacity .15s; }
-  #music-toggle.playing .waves { opacity: 1; }
-  #music-toggle .mute-line { opacity: 0; transition: opacity .15s; }
-  #music-toggle:not(.playing) .mute-line { opacity: 1; }
   /* ---------- mobile ---------- */
   @media (max-width: 640px) {
     body { overflow-x: hidden; }
@@ -273,8 +247,7 @@
     .deploy { padding: 36px 14px; }
     footer { font-size: 9px; padding: 20px 12px; line-height: 1.9; }
     /* Slightly bigger tap target for the sound chip. */
-    #music-toggle { right: 10px; bottom: 10px; padding: 12px 14px; font-size: 10px; }
-    #music-toggle svg { width: 18px; height: 18px; }
+    .hero-tank { margin: 0 0 18px; }
   }
 </style>
 </head>
@@ -354,52 +327,13 @@
 <footer>
   <img src="/assets/branding/hecko_white_transparent.png" alt="Hecko Games" width="96" height="96" style="image-rendering:pixelated;display:block;margin:0 auto 8px">
 
-  <span style="display:block;margin-bottom:6px;text-transform:none">Music: "Racing Menu" by Eric Matyas · <a href="https://soundimage.org">www.soundimage.org</a></span>
   © 2026 Hecko Games · <a href="/legal/privacy.html">Privacy</a> · <a href="/legal/terms.html">Terms</a> · <a href="/legal/licenses.html">Licences &amp; credits</a> · <a href="/contact/">Contact</a>
 </footer>
 
-<audio id="bgm" src="assets/music/menu.ogg" loop preload="auto"></audio>
-<button id="music-toggle" title="Toggle music" aria-label="Toggle music">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
-    <g class="waves"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g>
-    <line class="mute-line" x1="15" y1="9" x2="21" y2="15"/><line class="mute-line" x1="21" y1="9" x2="15" y2="15"/>
-  </svg>
-  <span id="music-label">SOUND OFF</span>
-</button>
 <script>
   // Coarse-pointer devices (phones/tablets) get the touch-controls note.
   if (matchMedia('(pointer: coarse)').matches)
     document.querySelectorAll('.touch-note').forEach(n => n.hidden = false);
-  const bgm = document.getElementById('bgm');
-  const toggle = document.getElementById('music-toggle');
-  const label = document.getElementById('music-label');
-  bgm.volume = 0.45;
-  function syncBtn() {
-    const on = !bgm.paused && !bgm.muted;
-    toggle.classList.toggle('playing', on);
-    label.textContent = on ? 'SOUND ON' : 'SOUND OFF';
-  }
-  // Muted autoplay is allowed everywhere: start silent, unmute on the
-  // first user gesture — the track is already playing when they tap.
-  bgm.muted = true;
-  bgm.play().then(() => {
-    const unmute = () => { bgm.muted = false; syncBtn(); };
-    document.addEventListener('pointerdown', unmute, { once: true });
-    document.addEventListener('keydown', unmute, { once: true });
-    syncBtn();
-  }).catch(() => {
-    // Even muted autoplay refused — plain first-gesture start.
-    const kick = () => { bgm.muted = false; bgm.play().then(syncBtn).catch(() => {}); };
-    document.addEventListener('pointerdown', kick, { once: true });
-    document.addEventListener('keydown', kick, { once: true });
-  });
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    bgm.muted = !bgm.muted;
-    if (!bgm.muted && bgm.paused) bgm.play().catch(() => {});
-    syncBtn();
-  });
 </script>
 
 </body>
