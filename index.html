@@ -240,18 +240,29 @@
   /* ---------- mobile ---------- */
   @media (max-width: 640px) {
     body { overflow-x: hidden; }
-    .hero { padding: 28px 14px; }
+    .hero { padding: 28px 14px; min-height: 78vh; min-height: 78svh; }
     /* Wordmark is wide — let vw do the work so it never clips the viewport */
     .hero h1 { font-size: 8.4vw; letter-spacing: 0.01em; }
+    .hero .tag { gap: 9px; margin: 14px 0 26px; }
     .cta-row { flex-direction: column; align-items: stretch; width: min(340px, 100%); }
     .cta-row .btn { font-size: 16px; padding: 16px 20px; text-align: center; }
     .hero .note { font-size: 10px; }
-    main { padding: 0 14px 60px; }
-    section { margin-top: 56px; }
-    h2.section { font-size: 18px; }
-    .fac img.emblem { width: 110px; height: 110px; }
-    .ctl-grid { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
-    .deploy { padding: 40px 16px; }
+    main { padding: 0 12px 56px; }
+    section { margin-top: 48px; }
+    h2.section { font-size: 17px; margin-bottom: 16px; }
+    .feat-grid { grid-template-columns: 1fr; gap: 12px; }
+    .feat { padding: 15px 16px; }
+    .feat p { font-size: 13px; }
+    .fac-grid { grid-template-columns: 1fr; gap: 14px; }
+    .fac { padding: 16px; }
+    .fac img.emblem { width: 96px; height: 96px; }
+    .ctl-grid { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; }
+    .ctl-grid .row { font-size: 13px; }
+    .deploy { padding: 36px 14px; }
+    footer { font-size: 9px; padding: 20px 12px; line-height: 1.9; }
+    /* Slightly bigger tap target for the sound chip. */
+    #music-toggle { right: 10px; bottom: 10px; padding: 12px 14px; font-size: 10px; }
+    #music-toggle svg { width: 18px; height: 18px; }
   }
 </style>
 </head>
@@ -316,19 +327,18 @@
   <section>
     <h2 class="section">Controls</h2>
     <div class="panel ctl-grid">
-      <div class="row"><span class="key">WASD</span> Drive &amp; steer</div>
+      <div class="row"><span class="key">W</span> Tap to cruise forward</div>
+      <div class="row"><span class="key">A / D</span> Steer left / right</div>
+      <div class="row"><span class="key">S</span> Tap to stop · hold to reverse</div>
       <div class="row"><span class="key">Mouse</span> Aim the turret</div>
-      <div class="row"><span class="key">LMB</span> Fire cannon / launch missile</div>
-      <div class="row"><span class="key">RMB</span> Coax machine gun</div>
-      <div class="row"><span class="key">SPACE</span> Arm missile — again to disarm</div>
-      <div class="row"><span class="key">TAB</span> Cycle locked target</div>
+      <div class="row"><span class="key">LMB</span> Fire cannon / launch strike</div>
+      <div class="row"><span class="key">Wheel / TAB</span> Cycle the target lock</div>
+      <div class="row"><span class="key">SPACE</span> Ace power</div>
       <div class="row"><span class="key">SHIFT</span> Boost</div>
-      <div class="row"><span class="key">Q</span> Ace power</div>
       <div class="row"><span class="key">E</span> Overhead / chase cam</div>
-      <div class="row"><span class="key">R</span> Auto coax MG</div>
       <div class="row"><span class="key">ESC</span> Pause</div>
     </div>
-    <p style="font-family: system-ui, sans-serif; color: var(--muted); font-size: 12px; margin-top: 10px;">Locks hold until you TAB, fire, or disarm — mouse movement never breaks a lock.</p>
+    <p style="font-family: system-ui, sans-serif; color: var(--muted); font-size: 12px; margin-top: 10px;">Full pod charge opens the strike map — paint a target and the airstrike dives in on your bearing.</p>
   </section>
 
   <section id="studio">
@@ -353,7 +363,7 @@
   Armor Clash · a <a href="https://heckogames.com">Hecko Games</a> title · <a href="https://github.com/heckogames/armorclash">source on GitHub</a> · DNS by Porkbun
 </footer>
 
-<audio id="bgm" src="assets/music/bg-music-1.ogg" loop preload="auto"></audio>
+<audio id="bgm" src="assets/music/menu.ogg" loop preload="auto"></audio>
 <button id="music-toggle" title="Toggle music" aria-label="Toggle music">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
