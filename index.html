@@ -163,6 +163,12 @@
   }
   .tag .beat { white-space: nowrap; }
   .tag .sep { color: var(--amber); margin: 0 10px; font-style: normal; }
+  .hero-tank {
+    width: min(480px, 78vw);
+    height: auto;
+    margin: -6px 0 24px;
+    filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.7));
+  }
   .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .cta-row .btn { font-size: 18px; padding: 16px 38px; position: relative; }
   .soon {
@@ -280,6 +286,7 @@
     <span class="tag-head">Browser tank battles</span>
     <span class="tag-steps"><span class="beat">Pick a tank</span><i class="sep">·</i><span class="beat">Drop in</span><i class="sep">·</i><span class="beat">Win Competitive to unlock the next</span></span>
   </p>
+  <img class="hero-tank" src="assets/branding/hero_tank.png" alt="Pioneer — the starter light tank" width="1600" height="1000">
   <div class="cta-row">
     <a class="btn primary" href="game/">PLAY NOW</a>
   </div>
@@ -312,7 +319,7 @@
       <div class="panel feat"><h3>50 tanks</h3>
         <p>Light, medium, heavy, IFV and artillery hulls. Win 5 <strong>Competitive</strong> multiplayer matches (humans only) with a tank to unlock the next one. <strong>Skirmish</strong> and solo matches fill seats with bots — just for fun, no progression.</p></div>
       <div class="panel feat"><h3>Six ranks</h3>
-        <p>Every 10 tanks you complete promotes you — Private to Commander. Each rank declassifies a new tactic.</p></div>
+        <p>Every 10 tanks you complete promotes you — Private to Commander. Each rank declassifies a new field power.</p></div>
       <div class="panel feat"><h3>Chibi skins</h3>
         <p>Reach Sergeant and your tanks earn a chunky toy-style chibi skin. Swap between normal and chibi any time.</p></div>
       <div class="panel feat"><h3>Kills count</h3>
@@ -322,20 +329,7 @@
 
   <section>
     <h2 class="section">Controls</h2>
-    <div class="panel ctl-grid">
-      <div class="row"><span class="key">W</span> Tap to cruise forward</div>
-      <div class="row"><span class="key">A / D</span> Steer left / right</div>
-      <div class="row"><span class="key">S</span> Tap to stop · hold to reverse</div>
-      <div class="row"><span class="key">Mouse</span> Aim the turret</div>
-      <div class="row"><span class="key">LMB</span> Fire</div>
-      <div class="row"><span class="key">SHIFT</span> Boost (tap)</div>
-      <div class="row"><span class="key">SPACE</span> Tactic (rank power)</div>
-      <div class="row"><span class="key">TAB</span> Strike map · spectate</div>
-      <div class="row"><span class="key">Z</span> Scope zoom</div>
-      <div class="row"><span class="key">E</span> Overhead / chase cam</div>
-      <div class="row"><span class="key">ESC</span> Pause</div>
-    </div>
-    <p style="font-family: system-ui, sans-serif; color: var(--muted); font-size: 12px; margin-top: 10px;">On phones and tablets a touch stick and on-screen buttons switch on automatically.</p>
+    <p>Simple by design — steer with <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span>, aim with the mouse, <span class="key">LMB</span> fires. On phones and tablets a touch stick and on-screen buttons switch on automatically.</p>
   </section>
 
   <section id="studio">
